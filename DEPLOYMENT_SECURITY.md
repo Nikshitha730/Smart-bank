@@ -37,7 +37,7 @@ Your Cohere API key is now secured using Vercel serverless functions. The API ke
 4. **Configure Environment Variables**:
    - Go to Settings → Environment Variables
    - Add: `COHERE_API_KEY`
-   - Value: `cohere_YRlYQIXv5yuyChSYwThmE7y2OxW2USqzz5kI78S03aQjxJ`
+   - Value: Your Cohere API key (get from https://dashboard.cohere.ai/api-keys)
    - Select: `Production`, `Preview`, `Development`
 
 5. **Deploy**
