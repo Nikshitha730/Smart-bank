@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBank - Banking Help Assistant</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --help-gradient: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            --chat-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            color: #1a1a2e;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .help-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            transition: all 0.3s ease;
+        }
+        
+        .help-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 64px rgba(31, 38, 135, 0.5);
+        }
+        
+        .voice-button {
+            background: var(--help-gradient);
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(255, 107, 107, 0.4);
+            position: relative;
+        }
+        
+        .voice-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 48px rgba(255, 107, 107, 0.6);
+        }
+        
+        .voice-button.listening {
+            animation: pulse-ring 1.5s infinite;
+        }
+        
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.8);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(1.4);
+                opacity: 0;
+            }
+        }
+        
+        .voice-waves {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            height: 40px;
+            margin: 15px 0;
+        }
+        
+        .voice-waves.active {
+            display: flex;
+        }
+        
+        .voice-wave {
+            width: 4px;
+            background: linear-gradient(to top, #FF6B6B, #4ECDC4);
+            border-radius: 2px;
+            animation: voice-wave 0.3s ease-in-out infinite alternate;
+        }
+        
+        .voice-wave:nth-child(1) { height: 20px; animation-delay: 0s; }
+        .voice-wave:nth-child(2) { height: 30px; animation-delay: 0.1s; }
+        .voice-wave:nth-child(3) { height: 25px; animation-delay: 0.2s; }
+        .voice-wave:nth-child(4) { height: 35px; animation-delay: 0.3s; }
+        .voice-wave:nth-child(5) { height: 28px; animation-delay: 0.4s; }
+        
+        @keyframes voice-wave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(2); }
+        }
+        
+        .help-category {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .help-category:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 48px rgba(31, 38, 135, 0.4);
+        }
+        
+        .chat-bubble {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 18px;
+            max-width: 80%;
+            margin: 8px 0;
+        }
+        
+        .user-bubble {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin-left: auto;
+        }
+        
+        .ai-bubble {
+            background: linear-gradient(135deg, #FF6B6B 0%, #4ECDC4 100%);
+            margin-right: auto;
+        }
+        
+        .help-badge {
+            background: var(--help-gradient);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .faq-item {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateX(5px);
+        }
+        
+        .dark .faq-item {
+            background: rgba(26, 26, 46, 0.8);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-24 h-24 help-gradient rounded-full mb-4">
+                <i data-lucide="help-circle" class="w-12 h-12 text-white"></i>
+            </div>
+            <h1 class="text-4xl font-bold text-white mb-2">SmartBank Help Assistant</h1>
+            <p class="text-xl text-white/80">Your 24/7 Banking Help Guide - Just Ask!</p>
+            <div class="mt-4 flex justify-center gap-3">
+                <span class="help-badge">
+                    <i data-lucide="mic" class="w-3 h-3"></i>
+                    Voice Help
+                </span>
+                <span class="help-badge">
+                    <i data-lucide="brain" class="w-3 h-3"></i>
+                    AI Powered
+                </span>
+                <span class="help-badge">
+                    <i data-lucide="clock" class="w-3 h-3"></i>
+                    24/7 Available
+                </span>
+            </div>
+        </header>
+
+        <!-- Voice Assistant Section -->
+        <div class="help-card rounded-2xl p-6 mb-8">
+            <div class="text-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Ask Your Banking Questions</h2>
+                <p class="text-gray-600 dark:text-gray-400">Click the microphone and speak your question about banking</p>
+            </div>
+            
+            <div class="flex items-center justify-center gap-6 mb-6">
+                <button id="voiceButton" class="voice-button">
+                    <i data-lucide="mic" class="w-8 h-8"></i>
+                </button>
+                <div class="flex-1">
+                    <div id="voiceStatus" class="text-sm text-gray-600 dark:text-gray-400 mb-2">Click to ask your question</div>
+                    <div id="voiceTranscript" class="bg-gray-100 dark:bg-gray-800 rounded-lg p-3 min-h-[50px] text-gray-900 dark:text-white"></div>
+                </div>
+            </div>
+            
+            <div id="voiceWaves" class="voice-waves">
+                <div class="voice-wave"></div>
+                <div class="voice-wave"></div>
+                <div class="voice-wave"></div>
+                <div class="voice-wave"></div>
+                <div class="voice-wave"></div>
+            </div>
+            
+            <!-- Quick Help Questions -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                <button class="help-question-btn px-3 py-2 bg-purple-100 dark:bg-purple-900 text-purple-700 dark:text-purple-300 rounded-lg text-sm font-medium hover:bg-purple-200 dark:hover:bg-purple-800 transition-colors" data-question="how do I open an account">
+                    <i data-lucide="plus-circle" class="w-4 h-4 inline mr-2"></i>
+                    Open Account
+                </button>
+                <button class="help-question-btn px-3 py-2 bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 rounded-lg text-sm font-medium hover:bg-blue-200 dark:hover:bg-blue-800 transition-colors" data-question="how do I transfer money">
+                    <i data-lucide="send" class="w-4 h-4 inline mr-2"></i>
+                    Transfer Money
+                </button>
+                <button class="help-question-btn px-3 py-2 bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 rounded-lg text-sm font-medium hover:bg-green-200 dark:hover:bg-green-800 transition-colors" data-question="what are the interest rates">
+                    <i data-lucide="percent" class="w-4 h-4 inline mr-2"></i>
+                    Interest Rates
+                </button>
+                <button class="help-question-btn px-3 py-2 bg-orange-100 dark:bg-orange-900 text-orange-700 dark:text-orange-300 rounded-lg text-sm font-medium hover:bg-orange-200 dark:hover:bg-orange-800 transition-colors" data-question="how do I report a lost card">
+                    <i data-lucide="credit-card" class="w-4 h-4 inline mr-2"></i>
+                    Lost Card
+                </button>
+            </div>
+        </div>
+
+        <!-- Help Categories -->
+        <div class="mb-8">
+            <h2 class="text-2xl font-bold text-white mb-6 text-center">Banking Help Categories</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="help-category" data-category="accounts">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 bg-purple-500 rounded-lg flex items-center justify-center">
+                            <i data-lucide="wallet" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 dark:text-white">Account Management</h3>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Opening accounts, closing accounts, account types, balances</p>
+                    <div class="mt-3 text-sm text-purple-600 dark:text-purple-400 font-medium">
+                        <i data-lucide="arrow-right" class="w-4 h-4 inline mr-1"></i>
+                        Ask about accounts
+                    </div>
+                </div>
+
+                <div class="help-category" data-category="transactions">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center">
+                            <i data-lucide="arrow-left-right" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 dark:text-white">Transactions</h3>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Transfers, deposits, withdrawals, payment methods</p>
+                    <div class="mt-3 text-sm text-blue-600 dark:text-blue-400 font-medium">
+                        <i data-lucide="arrow-right" class="w-4 h-4 inline mr-1"></i>
+                        Ask about transactions
+                    </div>
+                </div>
+
+                <div class="help-category" data-category="loans">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center">
+                            <i data-lucide="home" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 dark:text-white">Loans & Credit</h3>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Personal loans, mortgages, credit cards, interest rates</p>
+                    <div class="mt-3 text-sm text-green-600 dark:text-green-400 font-medium">
+                        <i data-lucide="arrow-right" class="w-4 h-4 inline mr-1"></i>
+                        Ask about loans
+                    </div>
+                </div>
+
+                <div class="help-category" data-category="security">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 bg-red-500 rounded-lg flex items-center justify-center">
+                            <i data-lucide="shield" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 dark:text-white">Security</h3>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Fraud protection, lost cards, online security, passwords</p>
+                    <div class="mt-3 text-sm text-red-600 dark:text-red-400 font-medium">
+                        <i data-lucide="arrow-right" class="w-4 h-4 inline mr-1"></i>
+                        Ask about security
+                    </div>
+                </div>
+
+                <div class="help-category" data-category="fees">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 bg-orange-500 rounded-lg flex items-center justify-center">
+                            <i data-lucide="dollar-sign" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 dark:text-white">Fees & Charges</h3>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Account fees, transaction charges, overdraft fees</p>
+                    <div class="mt-3 text-sm text-orange-600 dark:text-orange-400 font-medium">
+                        <i data-lucide="arrow-right" class="w-4 h-4 inline mr-1"></i>
+                        Ask about fees
+                    </div>
+                </div>
+
+                <div class="help-category" data-category="digital">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 bg-cyan-500 rounded-lg flex items-center justify-center">
+                            <i data-lucide="smartphone" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-900 dark:text-white">Digital Banking</h3>
+                    </div>
+                    <p class="text-gray-600 dark:text-gray-400 text-sm">Mobile app, online banking, bill pay, alerts</p>
+                    <div class="mt-3 text-sm text-cyan-600 dark:text-cyan-400 font-medium">
+                        <i data-lucide="arrow-right" class="w-4 h-4 inline mr-1"></i>
+                        Ask about digital banking
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="help-card rounded-2xl p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Frequently Asked Questions</h2>
+            <div id="faqSection" class="space-y-3">
+                <!-- FAQ items will be dynamically added here -->
+            </div>
+        </div>
+
+        <!-- Chat Interface -->
+        <div class="help-card rounded-2xl p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-xl font-bold text-gray-900 dark:text-white">Chat with Help Assistant</h2>
+                <button id="clearChat" class="text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200">
+                    <i data-lucide="trash-2" class="w-4 h-4 inline mr-1"></i>
+                    Clear Chat
+                </button>
+            </div>
+            
+            <div id="chatMessages" class="h-64 overflow-y-auto mb-4 space-y-2 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <div class="chat-bubble ai-bubble">
+                    <p>Hello! I'm your SmartBank Help Assistant. I can help you with any banking questions. What would you like to know?</p>
+                </div>
+            </div>
+            
+            <form id="chatForm" class="flex gap-2">
+                <input type="text" id="chatInput" placeholder="Type your banking question here..." 
+                       class="flex-1 px-4 py-3 border-2 border-purple-300 dark:border-purple-600 rounded-xl focus:ring-4 focus:ring-purple-500 focus:border-transparent dark:bg-gray-800 dark:text-white">
+                <button type="submit" class="px-6 py-3 help-gradient text-white rounded-xl font-medium hover:opacity-90 transition-opacity">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="banking-help-voice.js"></script>
+    <script src="cohere-voice-integration.js"></script>
+    <script>
+        // API Key is now stored securely in Vercel Environment Variables
+        // Frontend calls serverless endpoint instead of direct API
+        
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        console.log('Banking Help Assistant initialized');
+    </script>
+</body>
+</html>

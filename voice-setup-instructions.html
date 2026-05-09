@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Assistant Setup Instructions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .step-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+        .code-block {
+            background: #1a1a2e;
+            color: #fff;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-white mb-4">Voice Assistant Setup Guide</h1>
+                <p class="text-xl text-white/80">Add voice capabilities to your SmartBank project</p>
+            </div>
+
+            <!-- Quick Start -->
+            <div class="step-card rounded-2xl p-6 mb-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center">
+                        <i data-lucide="zap" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-900">Quick Start (5 Minutes)</h2>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <span class="text-white font-bold">1</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 mb-1">Add the voice script to your HTML</h3>
+                            <div class="code-block">
+                                &lt;script src="voice-assistant-integration.js"&gt;&lt;/script&gt;
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <span class="text-white font-bold">2</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 mb-1">Start your server</h3>
+                            <div class="code-block">
+                                python -m http.server 8000
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <span class="text-white font-bold">3</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 mb-1">Visit your website</h3>
+                            <div class="code-block">
+                                http://localhost:8000/smartbank-complete.html
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                            <span class="text-white font-bold">4</span>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900 mb-1">Click the microphone button</h3>
+                            <p class="text-gray-600">The voice assistant will appear at the top of your dashboard</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Implementation Options -->
+            <div class="step-card rounded-2xl p-6 mb-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center">
+                        <i data-lucide="settings" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-900">Implementation Options</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Option 1 -->
+                    <div class="border border-gray-200 rounded-xl p-4">
+                        <h3 class="font-semibold text-gray-900 mb-2">Option 1: Add to Existing Project</h3>
+                        <p class="text-gray-600 mb-3">Add voice to your current SmartBank dashboard</p>
+                        
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2 text-sm">
+                                <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
+                                <span>Works with smartbank-complete.html</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm">
+                                <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
+                                <span>No API key required (demo mode)</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm">
+                                <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
+                                <span>Basic voice commands</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="font-medium text-gray-900 mb-2">How to add:</h4>
+                            <div class="code-block text-sm">
+                                // In your HTML file, add before &lt;/body&gt;
+&lt;script src="voice-assistant-integration.js"&gt;&lt;/script&gt;
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Option 2 -->
+                    <div class="border border-gray-200 rounded-xl p-4">
+                        <h3 class="font-semibold text-gray-900 mb-2">Option 2: Use AI-Powered Version</h3>
+                        <p class="text-gray-600 mb-3">Advanced voice with real AI processing</p>
+                        
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2 text-sm">
+                                <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
+                                <span>Real AI understanding</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm">
+                                <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
+                                <span>Natural conversations</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-sm">
+                                <i data-lucide="check" class="w-4 h-4 text-green-500"></i>
+                                <span>Smart banking advice</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="font-medium text-gray-900 mb-2">Setup:</h4>
+                            <div class="code-block text-sm">
+                                // 1. Get API key (Cohere/OpenAI/Claude)
+// 2. Update voice-assistant-integration.js
+// 3. Set your API key
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- File Structure -->
+            <div class="step-card rounded-2xl p-6 mb-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center">
+                        <i data-lucide="folder" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-900">Required Files</h2>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                        <i data-lucide="file-text" class="w-5 h-5 text-blue-500"></i>
+                        <div>
+                            <div class="font-medium">voice-assistant-integration.js</div>
+                            <div class="text-sm text-gray-600">Main voice assistant functionality</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                        <i data-lucide="globe" class="w-5 h-5 text-green-500"></i>
+                        <div>
+                            <div class="font-medium">smartbank-complete.html</div>
+                            <div class="text-sm text-gray-600">Your main banking dashboard</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                        <i data-lucide="book" class="w-5 h-5 text-purple-500"></i>
+                        <div>
+                            <div class="font-medium">API_INTEGRATION_GUIDE.md</div>
+                            <div class="text-sm text-gray-600">Advanced setup with real AI APIs</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voice Commands -->
+            <div class="step-card rounded-2xl p-6 mb-8">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 bg-cyan-500 rounded-full flex items-center justify-center">
+                        <i data-lucide="mic" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-900">Available Voice Commands</h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="space-y-3">
+                        <h3 class="font-semibold text-gray-900">Basic Commands</h3>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="command" class="w-4 h-4 text-gray-400"></i>
+                                <span class="text-gray-700">"Check my balance"</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="command" class="w-4 h-4 text-gray-400"></i>
+                                <span class="text-gray-700">"Transfer $500 to savings"</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="command" class="w-4 h-4 text-gray-400"></i>
+                                <span class="text-gray-700">"Create a new account"</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="command" class="w-4 h-4 text-gray-400"></i>
+                                <span class="text-gray-700">"Show recent transactions"</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h3 class="font-semibold text-gray-900">Navigation Commands</h3>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="command" class="w-4 h-4 text-gray-400"></i>
+                                <span class="text-gray-700">"Go to dashboard"</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="command" class="w-4 h-4 text-gray-400"></i>
+                                <span class="text-gray-700">"Show accounts"</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="command" class="w-4 h-4 text-gray-400"></i>
+                                <span class="text-gray-700">"Open transfer page"</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="command" class="w-4 h-4 text-gray-400"></i>
+                                <span class="text-gray-700">"View analytics"</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Troubleshooting -->
+            <div class="step-card rounded-2xl p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-12 h-12 bg-red-500 rounded-full flex items-center justify-center">
+                        <i data-lucide="alert-triangle" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-gray-900">Troubleshooting</h2>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="border-l-4 border-blue-500 pl-4">
+                        <h4 class="font-semibold text-gray-900 mb-1">Voice not working?</h4>
+                        <p class="text-gray-600">Use Google Chrome or Microsoft Edge for best voice recognition support.</p>
+                    </div>
+
+                    <div class="border-l-4 border-blue-500 pl-4">
+                        <h4 class="font-semibold text-gray-900 mb-1">Microphone permission denied?</h4>
+                        <p class="text-gray-600">Click the microphone icon in your browser's address bar and allow microphone access.</p>
+                    </div>
+
+                    <div class="border-l-4 border-blue-500 pl-4">
+                        <h4 class="font-semibold text-gray-900 mb-1">Voice assistant not showing?</h4>
+                        <p class="text-gray-600">Make sure the script is loaded after your main SmartBank script. Check browser console for errors.</p>
+                    </div>
+
+                    <div class="border-l-4 border-blue-500 pl-4">
+                        <h4 class="font-semibold text-gray-900 mb-1">Want better AI responses?</h4>
+                        <p class="text-gray-600">Add an API key from Cohere, OpenAI, or Claude for advanced AI processing.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Steps -->
+            <div class="text-center mt-8">
+                <div class="step-card rounded-2xl p-6 inline-block">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Ready to Start?</h3>
+                    <div class="space-y-3">
+                        <a href="smartbank-complete.html" class="inline-block bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                            <i data-lucide="play" class="w-5 h-5 inline mr-2"></i>
+                            Open SmartBank with Voice
+                        </a>
+                        <div class="text-sm text-gray-600">
+                            Or add the voice script to your existing project
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

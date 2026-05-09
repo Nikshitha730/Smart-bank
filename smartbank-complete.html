@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBank - Complete AI-Powered Banking Dashboard</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom Colorful Styles -->
+    <style>
+        /* Vibrant color scheme */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --danger-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --dark-gradient: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            --light-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+        
+        /* Custom animations */
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200px 0; }
+            100% { background-position: calc(200px + 100%) 0; }
+        }
+        
+        .animate-slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 2s infinite;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Colorful backgrounds */
+        .bg-primary-gradient {
+            background: var(--primary-gradient);
+        }
+        
+        .bg-secondary-gradient {
+            background: var(--secondary-gradient);
+        }
+        
+        .bg-success-gradient {
+            background: var(--success-gradient);
+        }
+        
+        .bg-warning-gradient {
+            background: var(--warning-gradient);
+        }
+        
+        .bg-danger-gradient {
+            background: var(--danger-gradient);
+        }
+        
+        /* Dark mode with colors */
+        .dark {
+            --bg-primary: #0f0f23;
+            --bg-secondary: #1a1a2e;
+            --bg-tertiary: #16213e;
+            --text-primary: #ffffff;
+            --text-secondary: #b8bcc8;
+            --accent: #667eea;
+            --accent-hover: #5a67d8;
+        }
+        
+        .light {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #e2e8f0;
+            --text-primary: #1a202c;
+            --text-secondary: #4a5568;
+            --accent: #667eea;
+            --accent-hover: #5a67d8;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Colorful cards */
+        .colorful-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            transition: all 0.3s ease;
+        }
+        
+        .colorful-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 16px 64px rgba(31, 38, 135, 0.5);
+        }
+        
+        .dark .colorful-card {
+            background: linear-gradient(135deg, rgba(15, 15, 35, 0.9), rgba(15, 15, 35, 0.7));
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+        
+        /* Colorful buttons */
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary-gradient);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(240, 147, 251, 0.4);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(240, 147, 251, 0.6);
+        }
+        
+        .btn-success {
+            background: var(--success-gradient);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.6);
+        }
+        
+        .btn-danger {
+            background: var(--danger-gradient);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(250, 112, 154, 0.4);
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(250, 112, 154, 0.6);
+        }
+        
+        /* Modal styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background: white;
+            dark:bg-gray-800;
+            border-radius: 20px;
+            padding: 24px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dark .modal-content {
+            background: #1a1a2e;
+            color: white;
+        }
+        
+        /* Loading spinner */
+        .spinner {
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(102, 126, 234, 0.2);
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(102, 126, 234, 0.1);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="transition-all duration-300">
+    
+    <!-- Login Screen -->
+    <div id="loginScreen" class="fixed inset-0 bg-gradient-to-br from-purple-600 via-pink-500 to-blue-500 flex items-center justify-center z-50">
+        <div class="colorful-card rounded-3xl shadow-2xl p-8 w-full max-w-md animate-fade-in">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-20 h-20 bg-primary-gradient rounded-full mb-4 animate-float">
+                    <i data-lucide="building-2" class="w-10 h-10 text-white"></i>
+                </div>
+                <h1 class="text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-2">SmartBank</h1>
+                <p class="text-gray-600 dark:text-gray-300 text-lg">Complete AI-Powered Banking</p>
+            </div>
+            
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        <i data-lucide="user" class="w-4 h-4 inline mr-2"></i>
+                        Username
+                    </label>
+                    <input type="text" id="username" required 
+                           class="w-full px-4 py-3 border-2 border-purple-300 dark:border-purple-600 rounded-xl focus:ring-4 focus:ring-purple-500 focus:border-transparent dark:bg-gray-800 dark:text-white transition-all duration-200"
+                           placeholder="Enter your username">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        <i data-lucide="lock" class="w-4 h-4 inline mr-2"></i>
+                        Password
+                    </label>
+                    <input type="password" id="password" required 
+                           class="w-full px-4 py-3 border-2 border-purple-300 dark:border-purple-600 rounded-xl focus:ring-4 focus:ring-purple-500 focus:border-transparent dark:bg-gray-800 dark:text-white transition-all duration-200"
+                           placeholder="Enter your password">
+                </div>
+                
+                <button type="submit" 
+                        class="w-full btn-primary text-lg font-bold py-4 px-4 rounded-xl flex items-center justify-center gap-3">
+                    <i data-lucide="log-in" class="w-6 h-6"></i>
+                    Sign In to SmartBank
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <p class="text-sm text-gray-600 dark:text-gray-400">
+                    <i data-lucide="info" class="w-4 h-4 inline mr-1"></i>
+                    Demo: Use any username/password
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="hidden h-screen flex overflow-hidden">
+        
+        <!-- Sidebar -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-gradient-to-b from-purple-600 to-pink-600 shadow-2xl transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+            <div class="flex items-center justify-between h-16 px-6 border-b border-white/20">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-white/20 backdrop-blur-lg rounded-xl flex items-center justify-center">
+                        <i data-lucide="building-2" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold text-white">SmartBank</span>
+                </div>
+                <button id="closeSidebar" class="lg:hidden p-2 rounded-lg hover:bg-white/20 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5 text-white"></i>
+                </button>
+            </div>
+            
+            <nav class="p-6 space-y-2">
+                <a href="#" data-page="dashboard" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl bg-white/20 text-white font-medium">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" data-page="accounts" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 text-white/80 hover:text-white transition-all duration-200">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                    <span>Accounts</span>
+                </a>
+                <a href="#" data-page="transactions" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 text-white/80 hover:text-white transition-all duration-200">
+                    <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
+                    <span>Transactions</span>
+                </a>
+                <a href="#" data-page="transfer" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 text-white/80 hover:text-white transition-all duration-200">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                    <span>Transfer</span>
+                </a>
+                <a href="#" data-page="analytics" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 text-white/80 hover:text-white transition-all duration-200">
+                    <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+            
+            <div class="absolute bottom-0 left-0 right-0 p-6 border-t border-white/20">
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="https://picsum.photos/seed/user/48/48.jpg" alt="User" class="w-12 h-12 rounded-full border-2 border-white/30">
+                    <div>
+                        <p class="font-medium text-white">John Doe</p>
+                        <p class="text-sm text-white/70">Premium Account</p>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="w-full flex items-center justify-center gap-2 px-4 py-3 bg-white/20 hover:bg-white/30 rounded-xl text-white transition-all duration-200">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <div class="flex-1 lg:ml-64">
+            
+            <!-- Header -->
+            <header class="colorful-card shadow-lg border-b border-white/20">
+                <div class="flex items-center justify-between px-6 py-4">
+                    <div class="flex items-center gap-4">
+                        <button id="menuToggle" class="lg:hidden p-2 rounded-xl hover:bg-white/20 transition-colors">
+                            <i data-lucide="menu" class="w-5 h-5 text-gray-700 dark:text-gray-300"></i>
+                        </button>
+                        <h1 class="text-3xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Dashboard</h1>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <!-- Create Account Button -->
+                        <button id="createAccountBtn" class="btn-success px-4 py-2 text-sm">
+                            <i data-lucide="plus" class="w-4 h-4 inline mr-2"></i>
+                            Create Account
+                        </button>
+                        
+                        <!-- Notifications -->
+                        <button class="relative p-2 rounded-xl hover:bg-white/20 transition-colors">
+                            <i data-lucide="bell" class="w-5 h-5 text-gray-700 dark:text-gray-300"></i>
+                            <span class="absolute top-1 right-1 w-3 h-3 bg-gradient-to-r from-pink-500 to-purple-500 rounded-full animate-pulse"></span>
+                        </button>
+                        
+                        <!-- Dark Mode Toggle -->
+                        <button id="themeToggle" class="p-2 rounded-xl hover:bg-white/20 transition-colors">
+                            <i data-lucide="sun" class="w-5 h-5 text-gray-700 dark:text-gray-300 dark:hidden"></i>
+                            <i data-lucide="moon" class="w-5 h-5 text-gray-700 dark:text-gray-300 hidden dark:block"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Page Content -->
+            <main class="p-6 overflow-y-auto h-[calc(100vh-73px)]">
+                
+                <!-- Dashboard Page -->
+                <div id="dashboardPage" class="page-content">
+                    
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="colorful-card rounded-2xl p-6 hover:shadow-2xl transition-all duration-300 group">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-14 h-14 bg-primary-gradient rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i data-lucide="dollar-sign" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <span class="text-sm font-bold text-green-600 bg-green-100 px-3 py-1 rounded-full">+12.5%</span>
+                            </div>
+                            <h3 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">$45,231.89</h3>
+                            <p class="text-gray-600 dark:text-gray-400 font-medium">Total Balance</p>
+                        </div>
+                        
+                        <div class="colorful-card rounded-2xl p-6 hover:shadow-2xl transition-all duration-300 group">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-14 h-14 bg-success-gradient rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i data-lucide="wallet" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <span class="text-sm font-bold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">Active</span>
+                            </div>
+                            <h3 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">3</h3>
+                            <p class="text-gray-600 dark:text-gray-400 font-medium">Accounts</p>
+                        </div>
+                        
+                        <div class="colorful-card rounded-2xl p-6 hover:shadow-2xl transition-all duration-300 group">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-14 h-14 bg-warning-gradient rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i data-lucide="trending-up" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <span class="text-sm font-bold text-green-600 bg-green-100 px-3 py-1 rounded-full">+8.2%</span>
+                            </div>
+                            <h3 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">$12,450.00</h3>
+                            <p class="text-gray-600 dark:text-gray-400 font-medium">Monthly Income</p>
+                        </div>
+                        
+                        <div class="colorful-card rounded-2xl p-6 hover:shadow-2xl transition-all duration-300 group">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-14 h-14 bg-danger-gradient rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                                    <i data-lucide="credit-card" class="w-7 h-7 text-white"></i>
+                                </div>
+                                <span class="text-sm font-bold text-red-600 bg-red-100 px-3 py-1 rounded-full">-3.1%</span>
+                            </div>
+                            <h3 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">$8,234.56</h3>
+                            <p class="text-gray-600 dark:text-gray-400 font-medium">Monthly Expenses</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Charts and Recent Activity -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Chart -->
+                        <div class="lg:col-span-2 colorful-card rounded-2xl p-6 hover:shadow-2xl transition-all duration-300">
+                            <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Balance Overview</h2>
+                            <div class="relative h-64">
+                                <canvas id="balanceChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Transactions -->
+                        <div class="colorful-card rounded-2xl p-6 hover:shadow-2xl transition-all duration-300">
+                            <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Recent Transactions</h2>
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between p-4 hover:bg-white/50 dark:hover:bg-gray-800/50 rounded-xl transition-all duration-200 group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-12 h-12 bg-success-gradient rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                                            <i data-lucide="arrow-down" class="w-6 h-6 text-white"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-gray-900 dark:text-white">Salary Deposit</p>
+                                            <p class="text-sm text-gray-500 dark:text-gray-400">Today</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-green-600 dark:text-green-400 font-bold text-lg">+$3,500.00</span>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 hover:bg-white/50 dark:hover:bg-gray-800/50 rounded-xl transition-all duration-200 group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-12 h-12 bg-danger-gradient rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                                            <i data-lucide="shopping-cart" class="w-6 h-6 text-white"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-gray-900 dark:text-white">Grocery Store</p>
+                                            <p class="text-sm text-gray-500 dark:text-gray-400">Yesterday</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-red-600 dark:text-red-400 font-bold text-lg">-$125.50</span>
+                                </div>
+                                
+                                <div class="flex items-center justify-between p-4 hover:bg-white/50 dark:hover:bg-gray-800/50 rounded-xl transition-all duration-200 group">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-12 h-12 bg-primary-gradient rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                                            <i data-lucide="arrow-up-right" class="w-6 h-6 text-white"></i>
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-gray-900 dark:text-white">Transfer to John</p>
+                                            <p class="text-sm text-gray-500 dark:text-gray-400">2 days ago</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-blue-600 dark:text-blue-400 font-bold text-lg">-$500.00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Accounts Page -->
+                <div id="accountsPage" class="page-content hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-3xl font-bold text-gray-900 dark:text-white bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Accounts</h2>
+                        <button id="createAccountBtn2" class="btn-success">
+                            <i data-lucide="plus" class="w-5 h-5 inline mr-2"></i>
+                            Create New Account
+                        </button>
+                    </div>
+                    <div id="accountsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Account cards will be dynamically added here -->
+                    </div>
+                </div>
+                
+                <!-- Transactions Page -->
+                <div id="transactionsPage" class="page-content hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-3xl font-bold text-gray-900 dark:text-white bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Transactions</h2>
+                        <button id="addTransactionBtn" class="btn-success">
+                            <i data-lucide="plus" class="w-5 h-5 inline mr-2"></i>
+                            Add Transaction
+                        </button>
+                    </div>
+                    <div class="colorful-card rounded-2xl shadow-xl">
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50 dark:bg-gray-700">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Date</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Description</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Category</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Amount</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactionsTableBody" class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                                    <!-- Transaction rows will be dynamically added here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Transfer Page -->
+                <div id="transferPage" class="page-content hidden">
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Transfer Money</h2>
+                    <div class="max-w-md mx-auto">
+                        <form id="transferForm" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    <i data-lucide="wallet" class="w-4 h-4 inline mr-2"></i>
+                                    From Account
+                                </label>
+                                <select id="fromAccount" class="w-full px-4 py-3 border-2 border-purple-300 dark:border-purple-600 rounded-xl focus:ring-4 focus:ring-purple-500 focus:border-transparent dark:bg-gray-800 dark:text-white">
+                                    <option value="">Select Account</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    <i data-lucide="user-plus" class="w-4 h-4 inline mr-2"></i>
+                                    To Account
+                                </label>
+                                <input type="text" id="toAccount" placeholder="Enter account number or name" class="w-full px-4 py-3 border-2 border-purple-300 dark:border-purple-600 rounded-xl focus:ring-4 focus:ring-purple-500 focus:border-transparent dark:bg-gray-800 dark:text-white">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                                    <i data-lucide="dollar-sign" class="w-4 h-4 inline mr-2"></i>
+                                    Amount
+                                </label>
+                                <input type="number" id="transferAmount" placeholder="0.00" step="0.01" class="w-full px-4 py-3 border-2 border-purple-300 dark:border-purple-600 rounded-xl focus:ring-4 focus:ring-purple-500 focus:border-transparent dark:bg-gray-800 dark:text-white">
+                            </div>
+                            <button type="submit" class="w-full btn-primary text-lg font-bold py-4 px-4 rounded-xl">
+                                <i data-lucide="send" class="w-5 h-5 inline mr-2"></i>
+                                Transfer Money
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Analytics Page -->
+                <div id="analyticsPage" class="page-content hidden">
+                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Analytics</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="colorful-card rounded-2xl p-6 hover:shadow-2xl transition-all duration-300">
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Spending by Category</h3>
+                            <div class="relative h-64">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="colorful-card rounded-2xl p-6 hover:shadow-2xl transition-all duration-300">
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Income vs Expenses</h3>
+                            <div class="relative h-64">
+                                <canvas id="incomeExpenseChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- AI Chatbot -->
+        <div id="chatbot" class="fixed bottom-8 right-8 z-40">
+            <!-- Chat Button -->
+            <button id="chatToggle" class="w-16 h-16 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white rounded-full shadow-2xl flex items-center justify-center transition-all duration-200 transform hover:scale-110 animate-float">
+                <i data-lucide="message-circle" class="w-8 h-8"></i>
+            </button>
+            
+            <!-- Chat Window -->
+            <div id="chatWindow" class="hidden absolute bottom-24 right-0 w-96 h-[500px] colorful-card rounded-2xl shadow-2xl flex flex-col animate-fade-in">
+                <!-- Chat Header -->
+                <div class="flex items-center justify-between p-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-t-2xl">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white/20 backdrop-blur-lg rounded-full flex items-center justify-center">
+                            <i data-lucide="bot" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg">AI Assistant</h3>
+                            <p class="text-sm opacity-90">Always here to help</p>
+                        </div>
+                    </div>
+                    <button id="closeChat" class="p-2 hover:bg-white/20 rounded-lg transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                
+                <!-- Chat Messages -->
+                <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-4">
+                    <div class="chat-bubble flex items-start gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="bot" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div class="bg-gradient-to-r from-purple-100 to-pink-100 dark:from-purple-900/20 dark:to-pink-900/20 rounded-xl p-3 max-w-[80%]">
+                            <p class="text-sm text-gray-800 dark:text-gray-200">Hello! I'm your AI banking assistant. I can help you create accounts, make transfers, check balances, and more. What would you like to do?</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chat Input -->
+                <div class="p-4 border-t border-white/20">
+                    <form id="chatForm" class="flex gap-2">
+                        <input type="text" id="chatInput" placeholder="Ask me anything..." 
+                               class="flex-1 px-4 py-3 border-2 border-purple-300 dark:border-purple-600 rounded-xl focus:ring-4 focus:ring-purple-500 focus:border-transparent dark:bg-gray-800 dark:text-white text-sm">
+                        <button type="submit" class="px-4 py-3 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white rounded-xl transition-all duration-200">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Notifications Container -->
+        <div id="notifications" class="fixed top-24 right-8 z-50 space-y-2">
+            <!-- Notifications will be added here dynamically -->
+        </div>
+    </div>
+    
+    <!-- Create Account Modal -->
+    <div id="createAccountModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Create New Account</h3>
+                <button id="closeCreateAccountModal" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <form id="createAccountForm" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Account Type</label>
+                    <select id="accountType" class="w-full px-4 py-3 border-2 border-purple-300 dark:border-purple-600 rounded-xl focus:ring-4 focus:ring-purple-500 focus:border-transparent dark:bg-gray-800 dark:text-white">
+                        <option value="Savings">Savings Account</option>
+                        <option value="Checking">Checking Account</option>
+                        <option value="Business">Business Account</option>
+                        <option value="Investment">Investment Account</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Account Name</label>
+                    <input type="text" id="accountName" placeholder="My Savings Account" required 
+                           class="w-full px-4 py-3 border-2 border-purple-300 dark:border-purple-600 rounded-xl focus:ring-4 focus:ring-purple-500 focus:border-transparent dark:bg-gray-800 dark:text-white">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Initial Deposit ($)</label>
+                    <input type="number" id="initialDeposit" placeholder="1000.00" step="0.01" min="0" 
+                           class="w-full px-4 py-3 border-2 border-purple-300 dark:border-purple-600 rounded-xl focus:ring-4 focus:ring-purple-500 focus:border-transparent dark:bg-gray-800 dark:text-white">
+                </div>
+                
+                <div class="flex gap-3">
+                    <button type="submit" class="flex-1 btn-success">
+                        <i data-lucide="check" class="w-5 h-5 inline mr-2"></i>
+                        Create Account
+                    </button>
+                    <button type="button" id="cancelCreateAccount" class="flex-1 btn-secondary">
+                        <i data-lucide="x" class="w-5 h-5 inline mr-2"></i>
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Add Transaction Modal -->
+    <div id="addTransactionModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Add Transaction</h3>
+                <button id="closeAddTransactionModal" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <form id="addTransactionForm" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Transaction Type</label>
+                    <select id="transactionType" class="w-full px-4 py-3 border-2 border-purple-300 dark:border-purple-600 rounded-xl focus:ring-4 focus:ring-purple-500 focus:border-transparent dark:bg-gray-800 dark:text-white">
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Description</label>
+                    <input type="text" id="transactionDescription" placeholder="Salary, Groceries, etc." required 
+                           class="w-full px-4 py-3 border-2 border-purple-300 dark:border-purple-600 rounded-xl focus:ring-4 focus:ring-purple-500 focus:border-transparent dark:bg-gray-800 dark:text-white">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Category</label>
+                    <select id="transactionCategory" class="w-full px-4 py-3 border-2 border-purple-300 dark:border-purple-600 rounded-xl focus:ring-4 focus:ring-purple-500 focus:border-transparent dark:bg-gray-800 dark:text-white">
+                        <option value="Salary">Salary</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Amount ($)</label>
+                    <input type="number" id="transactionAmount" placeholder="0.00" step="0.01" min="0" required 
+                           class="w-full px-4 py-3 border-2 border-purple-300 dark:border-purple-600 rounded-xl focus:ring-4 focus:ring-purple-500 focus:border-transparent dark:bg-gray-800 dark:text-white">
+                </div>
+                
+                <div class="flex gap-3">
+                    <button type="submit" class="flex-1 btn-success">
+                        <i data-lucide="check" class="w-5 h-5 inline mr-2"></i>
+                        Add Transaction
+                    </button>
+                    <button type="button" id="cancelAddTransaction" class="flex-1 btn-secondary">
+                        <i data-lucide="x" class="w-5 h-5 inline mr-2"></i>
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Account Details Modal -->
+    <div id="accountDetailsModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-bold text-gray-900 dark:text-white">Account Details</h3>
+                <button id="closeAccountDetailsModal" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            
+            <div id="accountDetailsContent" class="space-y-4">
+                <!-- Account details will be dynamically added here -->
+            </div>
+            
+            <div class="flex gap-3 mt-6">
+                <button id="depositBtn" class="flex-1 btn-success">
+                    <i data-lucide="plus" class="w-5 h-5 inline mr-2"></i>
+                    Deposit
+                </button>
+                <button id="withdrawBtn" class="flex-1 btn-primary">
+                    <i data-lucide="minus" class="w-5 h-5 inline mr-2"></i>
+                    Withdraw
+                </button>
+                <button id="deleteAccountBtn" class="flex-1 btn-danger">
+                    <i data-lucide="trash-2" class="w-5 h-5 inline mr-2"></i>
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
+        <div class="colorful-card rounded-2xl p-6 flex items-center gap-4">
+            <div class="spinner"></div>
+            <span class="text-gray-700 dark:text-gray-300 font-medium">Loading...</span>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="smartbank-complete-app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
