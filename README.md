@@ -41,25 +41,7 @@ A comprehensive, responsive banking management web application built with HTML, 
 - Modern web browser (Chrome, Firefox, Safari, Edge)
 - Python 3.x (for local development)
 
-### Installation
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/smartbank.git
-   cd smartbank
-   ```
-
-2. **Start local server**
-   ```bash
-   python -m http.server 8080
-   ```
-
-3. **Open in browser**
-   Navigate to `http://localhost:8080`
-
-### Default Login
-- **Username**: `admin`
-- **Password**: `password`
 
 ## 📱 Responsive Design
 
@@ -105,9 +87,6 @@ No configuration required - runs out of the box.
 4. Test thoroughly
 5. Submit a pull request
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
 
 ## 🙏 Acknowledgments
 
